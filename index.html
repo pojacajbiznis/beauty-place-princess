@@ -31,15 +31,20 @@
                 <a href="#home" class="logo">
                     <img src="beauty-place-princess-logo-no-bg.png" alt="Beauty Place Princess Logo">
                 </a>
-                <nav class="nav">
+                <nav class="nav" id="nav-menu">
                     <ul class="nav-list">
                         <li><a href="#home" class="nav-link">Početna</a></li>
                         <li><a href="#about" class="nav-link">O nama</a></li>
                         <li><a href="#gallery" class="nav-link">Galerija</a></li>
                         <li><a href="#contact" class="nav-link">Kontakt</a></li>
+                        <li><a href="tel:0637677172" class="cta-button">Zakažite termin</a></li>
                     </ul>
                 </nav>
-                <a href="tel:0637677172" class="cta-button">Zakažite termin</a>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
             </div>
         </div>
     </header>
@@ -262,6 +267,25 @@
     </footer>
 
     <script>
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link, .cta-button').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                document.body.classList.remove('menu-open');
+            });
+        });
+
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
